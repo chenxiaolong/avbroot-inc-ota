@@ -438,10 +438,12 @@ def parse_args():
     )
     base.add_argument(
         '--pass-file',
+        type=pathlib.Path,
         help='Text file containing the private key passphrase',
     )
     base.add_argument(
         '--signing-helper',
+        type=pathlib.Path,
         help='External program for signing',
     )
 
@@ -455,16 +457,19 @@ def parse_args():
     generate.add_argument(
         '--input-old',
         required=True,
+        type=pathlib.Path,
         help='Path to old full OTA zip file',
     )
     generate.add_argument(
         '--input-new',
         required=True,
+        type=pathlib.Path,
         help='Path to new full OTA zip file',
     )
     generate.add_argument(
         '--output-inc',
         required=True,
+        type=pathlib.Path,
         help='Path to output incremental OTA zip file',
     )
 
@@ -476,17 +481,20 @@ def parse_args():
     apply.add_argument(
         '--input-old',
         required=True,
+        type=pathlib.Path,
         help='Path to old full OTA zip file',
     )
     apply.add_argument(
         '--input-inc',
         required=True,
+        type=pathlib.Path,
         action='append',
         help='Path to incremental OTA zip file',
     )
     apply.add_argument(
         '--output-new',
         required=True,
+        type=pathlib.Path,
         help='Path to output full OTA zip file',
     )
 
