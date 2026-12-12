@@ -59,6 +59,8 @@ uv run avbroot-inc-ota.py \
 
 For testing, it is perfectly valid to use the same file as both the old and new full OTAs. The resulting incremental OTA will just "upgrade" to the same Android build.
 
+**NOTE**: It is much safer to install incremental OTAs via OTA updater apps like [Custota](https://github.com/chenxiaolong/Custota) than by sideloading from recovery. When sideloading from recovery, it will not check that the source partition checksums match what the incremental OTA expects. It only checks that the precondition fields listed in the incremental OTA metadata match, such as the OS fingerprint.
+
 ## Apply incremental OTA
 
 To apply an incremental OTA to a full OTA and produce a new full OTA:
