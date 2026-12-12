@@ -13,18 +13,18 @@ In general, the key used to sign the output OTA should be the same one that was 
 
 The main exception to this is when creating a new full OTA to feed into avbroot, for example, if an OEM only provides an old full OTA and more recent incremental OTAs.
 
-## Building delta_generator
+## delta_generator
 
-1. Download the AOSP source code (or the source code for any AOSP-based OS). This will likely require 100-200 GiB of disk space.
+delta_generate is a Linux-only (x86_64) tool and can be found in the `otatools.zip` file from any CI build on [Android's CI site](https://ci.android.com/builds/branches/aosp-android-latest-release/grid).
 
-2. Inside the AOSP source directory, build `delta_generator`.
+Alternatively, if you already build AOSP or any AOSP-based OS from source, `delta_generator` can be built with:
 
-    ```bash
-    source build/envsetup.sh
-    m delta_generator
-    ```
+```bash
+source build/envsetup.sh
+m delta_generator
+```
 
-    The output will be in `out/host/linux-x86/bin/delta_generator`.
+The output will be in `out/host/linux-x86/bin/delta_generator`.
 
 ## Usage
 
